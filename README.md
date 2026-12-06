@@ -2,8 +2,6 @@
 
 ## Volume 1: Foundations of Data and Assumption Checking
 
-### A Complete Guide to Parametric and Non-Parametric Methods with Python
-
 ---
 
 ## 📖 Get Your Copy

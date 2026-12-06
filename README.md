@@ -358,11 +358,11 @@ Your learning journey doesn't end here!
 
 ### Copyright & Publication Information
 
-**Copyright © 2026 Hossam Magdy Balaha**  
-All rights reserved.  
-**Paperback ISBN (Volume 1):** 979-8-16431-036-3 **Hardcover ISBN (Volume 1):** 979-8-14463-360-4 **Publisher:**
-Independently published via Amazon KDP.  
-**Edition:** First Edition, Volume 1, 2026
+* **Copyright © 2026 Hossam Magdy Balaha** All rights reserved.  
+* **Paperback ISBN (Volume 1):** 979-8-16431-036-3 
+* **Hardcover ISBN (Volume 1):** 979-8-14463-360-4 
+* **Publisher:** Independently published via Amazon KDP.  
+* **Edition:** First Edition, Volume 1, 2026
 
 > **Licensing:** The Python code and helper classes in this repository are open-source and licensed under the **MIT
 > License**. However, the book's text, figures, and pedagogical content are **Copyright © 2026 Hossam Magdy Balaha, All

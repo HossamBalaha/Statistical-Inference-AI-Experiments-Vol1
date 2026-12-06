@@ -4,8 +4,8 @@
 
 ## 📖 Get Your Copy
 
-[![Amazon Paperback](https://img.shields.io/badge/Amazon-Paperback-blue?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/EHZ9ZVV48SD)
-[![Amazon Hardcover](https://img.shields.io/badge/Amazon-Hardcover-green?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/EHZ9ZVV48SD)
+[![Amazon Paperback](https://img.shields.io/badge/Amazon-Paperback-blue?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/B0HV22VYJ1)
+[![Amazon Hardcover](https://img.shields.io/badge/Amazon-Hardcover-green?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/B0HV21BQGX)
 
 **Volume 1: Foundations of Data and Assumption Checking**  
 📚 50+ Production-Ready Code Examples | 🎯 6 Comprehensive Chapters | 🏆 3 Real-World Capstone Case Studies

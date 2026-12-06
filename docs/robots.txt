@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# The companion site is a single landing page; everything is indexable.
+Sitemap: https://hossambalaha.github.io/Statistical-Inference-AI-Experiments-Vol1/sitemap.xml

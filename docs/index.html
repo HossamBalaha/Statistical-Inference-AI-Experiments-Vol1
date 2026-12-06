@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistical Inference for Artificial Intelligence Experiments — Volume 1 | Companion Code &amp; Resources</title>
+  <meta name="description" content="Official companion site for the book 'Statistical Inference for Artificial Intelligence Experiments, Volume 1: Foundations of Data and Assumption Checking' by Hossam Magdy Balaha — production-ready Python helper classes, 50+ scripts, and 3 capstone case studies for rigorous ML experimentation.">
+  <meta name="author" content="Hossam Magdy Balaha">
+  <meta name="keywords" content="machine learning, statistical inference, python, hypothesis testing, normality tests, outlier detection, data transformations, reproducible research">
+  <meta property="og:title" content="Statistical Inference for AI Experiments — Volume 1">
+  <meta property="og:description" content="Foundations of Data and Assumption Checking — the definitive methodological roadmap from raw trial results to robust experimental validation.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+  <style>
+    /* ── Design tokens ─────────────────────────────────────────── */
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #0f1828;
+      --card: #131d31;
+      --card-hover: #17223a;
+      --line: #22304d;
+      --text: #dde6f2;
+      --muted: #93a4c0;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --amber: #f5b544;
+      --green: #3ecf8e;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --maxw: 68rem;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ────────────────────────────────────────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand .logo { font-size: 1.45rem; line-height: 1; }
+
+    .brand small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      margin-left: auto;
+      display: flex;
+      gap: 0.15rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav a:hover { color: var(--text); background: var(--card); }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #24292e;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid #3a4149;
+      transition: background 0.15s ease;
+    }
+
+    .header-cta:hover { background: #30363d; }
+
+    /* ── Layout helpers ───────────────────────────────────────── */
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section { padding: clamp(2.6rem, 6vw, 4.2rem) 0; }
+
+    section:nth-of-type(even) { background: var(--bg-soft); }
+
+    .kicker {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 46rem;
+      margin: 0 0 1.8rem;
+      font-size: 1.0rem;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────────── */
+    .hero {
+      padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.6rem, 6vw, 4rem);
+      background:
+        radial-gradient(1100px 480px at 80% -10%, rgba(45, 212, 191, 0.13), transparent 60%),
+        radial-gradient(900px 420px at 12% 8%, rgba(167, 139, 250, 0.10), transparent 55%),
+        var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: clamp(1.6rem, 4vw, 3.2rem);
+      align-items: center;
+    }
+
+    .volume-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--amber);
+      background: rgba(245, 181, 68, 0.1);
+      border: 1px solid rgba(245, 181, 68, 0.28);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.32rem 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.85rem, 5vw, 3.15rem);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 .thin { font-weight: 400; color: var(--accent); }
+
+    .hero .subtitle {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.18rem);
+      margin: 0 0 1.15rem;
+      max-width: 38rem;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.6rem; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.36rem 0.85rem;
+    }
+
+    .pill .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; }
+
+    .buy-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1.15rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 11px;
+      padding: 0.78rem 1.35rem;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    .btn-paperback { background: var(--amber); color: #1a1305; }
+
+    .btn-hardcover { background: var(--green); color: #062014; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover { background: var(--card); }
+
+    .btn-coffee { background: #ffdd00; color: #1f1a00; }
+
+    .isbn-note { color: var(--muted); font-size: 0.84rem; margin: 0; }
+
+    .isbn-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.06rem 0.38rem;
+      font-size: 0.8rem;
+    }
+
+    /* Book cover mock (pure CSS, no external images) */
+    .cover-card {
+      position: relative;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #16223a 0%, #0f1a2f 55%, #0c1526 100%);
+      border: 1px solid var(--line);
+      padding: clamp(1.3rem, 3vw, 2.1rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 9px;
+      border-radius: 18px 0 0 18px;
+      background: linear-gradient(180deg, var(--accent), #137a6d 55%, #0b3a34);
+    }
+
+    .cover-tag {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 0 0 0.4rem;
+    }
+
+    .cover-card h2 { font-size: clamp(1.15rem, 2.6vw, 1.55rem); margin: 0 0 0.35rem; }
+
+    .cover-card .vol {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 1.1rem;
+    }
+
+    .cover-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .cover-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+    }
+
+    .cover-stat b { display: block; font-size: 1.18rem; color: var(--accent); }
+
+    .cover-stat span { color: var(--muted); font-size: 0.78rem; }
+
+    .cover-footer {
+      margin: 1.1rem 0 0;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* ── Quick facts strip ─────────────────────────────────────── */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+      gap: 0.75rem;
+    }
+
+    .fact {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.1rem;
+      text-align: center;
+    }
+
+    .fact b { display: block; font-size: 1.6rem; color: var(--accent); line-height: 1.2; }
+
+    .fact span { color: var(--muted); font-size: 0.84rem; }
+
+    /* ── Feature cards ─────────────────────────────────────────── */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.9rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover { border-color: #33507e; background: var(--card-hover); }
+
+    .card .icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
+
+    .card p { color: var(--muted); font-size: 0.92rem; margin: 0.25rem 0 0; }
+
+    /* ── Lists ─────────────────────────────────────────────────── */
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: 0.55rem 1.4rem;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 1.55rem;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0.02rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 50%;
+    }
+
+    .check-list code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 5px;
+      padding: 0.08rem 0.35rem;
+    }
+
+    /* ── Chapter guide ─────────────────────────────────────────── */
+    .chapter {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.1rem 1.35rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chapter:last-of-type { border-bottom: none; }
+
+    .chapter .num {
+      width: 2.9rem;
+      height: 2.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+
+    .chapter .meta { color: var(--muted); font-size: 0.86rem; margin: 0.3rem 0 0; }
+
+    .chapter .meta b { color: var(--text); font-weight: 600; }
+
+    .chapter p { margin: 0.3rem 0 0; color: var(--text); font-size: 0.94rem; }
+
+    /* ── Learning path ─────────────────────────────────────────── */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 0.9rem;
+      counter-reset: phase;
+    }
+
+    .phase {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phase::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent 70%);
+    }
+
+    .phase .weeks {
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .phase ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.88rem; }
+
+    .phase ul li { margin-bottom: 0.25rem; }
+  </style>
+  <style>
+    /* ── Series roadmap ────────────────────────────────────────── */
+    .series {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+      gap: 0.9rem;
+    }
+
+    .vol-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.35rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .vol-card.current { border-color: rgba(245, 181, 68, 0.55); background: linear-gradient(170deg, rgba(245, 181, 68, 0.07), var(--card) 55%); }
+
+    .vol-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .vol-badge.available { background: rgba(62, 207, 142, 0.15); color: var(--green); border: 1px solid rgba(62, 207, 142, 0.4); }
+
+    .vol-badge.progress { background: rgba(245, 181, 68, 0.13); color: var(--amber); border: 1px solid rgba(245, 181, 68, 0.4); }
+
+    .vol-badge.planned { background: rgba(148, 163, 184, 0.13); color: var(--muted); border: 1px solid var(--line); }
+
+    .vol-card h3 { font-size: 1.02rem; margin: 0.2rem 0 0; }
+
+    .vol-num { color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .vol-card p { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+    .vol-card .tagline { font-style: italic; color: var(--text); }
+
+    .vol-card .vol-link { margin-top: auto; padding-top: 0.7rem; font-size: 0.85rem; font-weight: 600; }
+
+    /* ── Author ────────────────────────────────────────────────── */
+    .author-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(1.4rem, 4vw, 2.8rem);
+      align-items: start;
+    }
+
+    .author-grid p { color: var(--muted); font-size: 0.95rem; }
+
+    .author-grid p strong { color: var(--text); }
+
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .metric b { display: block; font-size: 1.25rem; color: var(--accent); }
+
+    .metric span { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── Featured projects ─────────────────────────────────────── */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 0.9rem;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.3rem;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .project:hover { border-color: #33507e; background: var(--card-hover); transform: translateY(-2px); }
+
+    .project .tag {
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+    }
+
+    .tag.book { background: rgba(245, 181, 68, 0.14); color: var(--amber); }
+
+    .tag.library { background: rgba(45, 212, 191, 0.13); color: var(--accent); }
+
+    .tag.research { background: rgba(167, 139, 250, 0.14); color: var(--violet); }
+
+    .tag.teaching { background: rgba(244, 114, 182, 0.13); color: var(--pink); }
+
+    .tag.tool { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+
+    .project h3 { margin: 0.1rem 0 0; font-size: 0.99rem; }
+
+    .project p { margin: 0; color: var(--muted); font-size: 0.86rem; flex: 1; }
+
+    .project .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.3rem; }
+
+    .project .links a { color: var(--accent); font-size: 0.83rem; font-weight: 600; text-decoration: none; border-bottom: 1px dotted rgba(45, 212, 191, 0.45); }
+
+    .project .links a:hover { border-bottom-style: solid; }
+
+    /* ── Citation ──────────────────────────────────────────────── */
+    .cite-box {
+      background: #0a1424;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .cite-box .cite-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      padding: 0.8rem 1.15rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .cite-box .cite-head span { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+
+    .copy-btn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      border-radius: 8px;
+      padding: 0.4rem 0.95rem;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .copy-btn:hover { filter: brightness(1.15); }
+
+    .cite-box pre {
+      margin: 0;
+      padding: 1.1rem 1.15rem 1.2rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: #c4d4ec;
+    }
+
+    .cite-alt { color: var(--muted); font-size: 0.88rem; margin-top: 0.9rem; }
+
+    .cite-alt a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .cite-alt a:hover { text-decoration: underline; }
+
+    /* ── Support ───────────────────────────────────────────────── */
+    .support-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: clamp(1.4rem, 4vw, 2.6rem);
+      align-items: center;
+    }
+
+    .support-card {
+      background: linear-gradient(165deg, rgba(255, 221, 0, 0.05), var(--card) 60%);
+      border: 1px solid rgba(255, 221, 0, 0.22);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      text-align: center;
+    }
+
+    .support-card img {
+      width: min(100%, 9.5rem);
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 221, 0, 0.3);
+      background: #fff;
+      padding: 0.35rem;
+    }
+
+    .support-card .qr-caption { color: var(--muted); font-size: 0.8rem; }
+
+    .support-note { color: var(--muted); font-size: 0.86rem; margin-top: 0.35rem; }
+
+    /* ── Footer ────────────────────────────────────────────────── */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: #0a101c;
+      padding: 2.2rem 0 2.6rem;
+      font-size: 0.86rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+      gap: 1.4rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .footer-grid h4 { margin: 0 0 0.6rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+
+    .footer-grid a { display: block; color: var(--muted); text-decoration: none; padding: 0.18rem 0; }
+
+    .footer-grid a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding-top: 1.3rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.5rem;
+      justify-content: space-between;
+    }
+
+    /* ── Responsive collapse ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-grid, .author-grid, .support-grid { grid-template-columns: 1fr; }
+      .cover-card { order: -1; }
+      .nav { order: 3; width: 100%; justify-content: center; }
+      .nav a { font-size: 0.8rem; padding: 0.35rem 0.5rem; }
+    }
+
+    @media (max-width: 640px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .chapter { grid-template-columns: 1fr; gap: 0.7rem; }
+      .buy-row .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="logo">📘</span>
+        <span>
+          Statistical Inference for AI Experiments
+          <small>Volume 1 · Companion Site</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#chapters">Chapters</a>
+        <a href="#series">The Series</a>
+        <a href="#author">Author</a>
+        <a href="#projects">Projects</a>
+        <a href="#cite">Cite</a>
+        <a href="#support">Support</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1" target="_blank" rel="noopener">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero" id="overview">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="volume-eyebrow">✦ Volume 1 · First Edition · 2026</span>
+          <h1>
+            Statistical Inference for<br>
+            <span class="thin">Artificial Intelligence Experiments</span>
+          </h1>
+          <p class="subtitle">
+            <strong>Foundations of Data and Assumption Checking</strong> — the definitive
+            methodological roadmap for bridging the critical gap between model development
+            and sound scientific validation. From raw trial results to robust experimental
+            validation, with no shortcuts.
+          </p>
+          <div class="pill-row" role="list" aria-label="Highlights">
+            <span class="pill"><span class="dot" style="background:var(--accent);"></span> 6 Comprehensive Chapters</span>
+            <span class="pill"><span class="dot" style="background:var(--amber);"></span> 50+ Production-Ready Scripts</span>
+            <span class="pill"><span class="dot" style="background:var(--green);"></span> 3 Capstone Case Studies</span>
+            <span class="pill"><span class="dot" style="background:var(--violet);"></span> 3 Unified Helper Classes</span>
+          </div>
+          <div class="buy-row">
+            <a class="btn btn-paperback" href="https://www.amazon.com/dp/B0HV22VYJ1" target="_blank" rel="noopener">🛒 Get the Paperback</a>
+            <a class="btn btn-hardcover" href="https://www.amazon.com/dp/B0HV21BQGX" target="_blank" rel="noopener">📚 Get the Hardcover</a>
+            <a class="btn btn-ghost" href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1" target="_blank" rel="noopener">⭐ Star the Companion Repo</a>
+          </div>
+          <p class="isbn-note">
+            Paperback ISBN <code>979-8-16431-036-3</code> ·
+            Hardcover ISBN <code>979-8-14463-360-4</code> ·
+            Independently published via Amazon KDP
+          </p>
+        </div>
+
+        <aside class="cover-card" aria-label="At a glance">
+          <p class="cover-tag">At a glance</p>
+          <h2>Rigorous. Reproducible. Assumption-Aware.</h2>
+          <p class="vol">Python · NumPy · SciPy · Statsmodels · scikit-learn</p>
+          <div class="cover-stats">
+            <div class="cover-stat"><b>7</b><span>Formal normality tests</span></div>
+            <div class="cover-stat"><b>6</b><span>Outlier detection methods</span></div>
+            <div class="cover-stat"><b>7</b><span>Variance-stabilizing transformations</span></div>
+            <div class="cover-stat"><b>15+</b><span>Descriptive metrics</span></div>
+          </div>
+          <p class="cover-footer">Every method taught with manual, step-by-step derivations
+            before the automated implementation — intuition first, code second.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── Why this book ───────────────────────────────────── -->
+    <section id="features">
+      <div class="wrap">
+        <span class="kicker">Why this volume stands out</span>
+        <h2>Tired of "p-hacking" and irreproducible benchmarks?</h2>
+        <p class="section-lead">
+          This is not just another statistics textbook. It is a comprehensive, exacting,
+          no-shortcuts journey — you will learn <em>how</em> and <em>why</em> statistical
+          methods work, <em>when</em> their assumptions hold, and <em>how to diagnose
+          violations</em> before they undermine your conclusions.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <span class="icon">🎯</span>
+            <h3>Assumption-Aware, Not Black-Box</h3>
+            <p>Every method ships with explicit diagnostics, violation handling, and
+              alternative procedures. Manual, step-by-step calculator derivations build
+              deep intuition before the automated Python implementation.</p>
+          </article>
+          <article class="card">
+            <span class="icon">📚</span>
+            <h3>Production-Ready Python</h3>
+            <p>Unified, vectorized helper classes designed for multi-dimensional ML trial
+              arrays (trials × datasets × metrics), with defensive programming that returns
+              <code>NaN</code> instead of crashing your pipelines.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🔬</span>
+            <h3>Uncertainty-Centered Reporting</h3>
+            <p>Confidence intervals, effect sizes, and practical significance reported
+              alongside p-values as standard practice — with standardized templates and
+              raincloud plot visualizations included.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🚀</span>
+            <h3>Real-World ML Context</h3>
+            <p>Tailored for ML challenges: bounded metrics, stochastic evaluations,
+              heavy-tailed losses, and small sample sizes — the data your experiments
+              actually produce.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── What's inside ───────────────────────────────────── -->
+    <section id="contents">
+      <div class="wrap">
+        <span class="kicker">What's inside this volume</span>
+        <h2>Everything between raw logs and analysis-ready data</h2>
+        <p class="section-lead">
+          Six chapters build one complete pipeline: characterize, diagnose, clean,
+          transform, and re-verify — ending in three end-to-end capstone case studies
+          on real ML pain points.
+        </p>
+        <div class="facts" style="margin-bottom: 1.8rem;">
+          <div class="fact"><b>6</b><span>Chapters</span></div>
+          <div class="fact"><b>50+</b><span>Executable scripts</span></div>
+          <div class="fact"><b>3</b><span>Capstone case studies</span></div>
+          <div class="fact"><b>6–8</b><span>Weeks of guided learning</span></div>
+          <div class="fact"><b>9</b><span>Critical-value appendices (I–IX)</span></div>
+        </div>
+        <ul class="check-list">
+          <li><b>3 unified helper classes</b> — <code>DescriptiveStatisticsHelper</code>, <code>OutlierDetectionHelper</code>, <code>TransformationHelper</code></li>
+          <li><b>15+ descriptive metrics</b> — from arithmetic/geometric/harmonic means to robust trimmed &amp; Winsorized means and dispersion ratios</li>
+          <li><b>7 formal normality tests</b> — Shapiro–Wilk, D'Agostino's K², Anderson–Darling, Kolmogorov–Smirnov, Lilliefors, Jarque–Bera, Cramér–von Mises</li>
+          <li><b>6 outlier detection methods</b> — Z-score, Modified Z-score (MAD), IQR fences, Grubbs', Dixon's Q, and Local Outlier Factor (LOF)</li>
+          <li><b>7 variance-stabilizing transformations</b> — Log, Square-Root, Box–Cox, Yeo–Johnson, Arcsine, Fisher's z, and Rank-Based INT</li>
+          <li><b>Missing-data strategies</b> — MCAR / MAR / MNAR selection and imputation patterns</li>
+          <li><b>Framework integration</b> — scikit-learn pipelines and PyTorch callbacks for the helper classes</li>
+          <li><b>3 capstones</b> — bounded classification metrics, mixed-sign RL rewards, and LLM perplexity with degenerate loops</li>
+        </ul>
+      </div>
+    </section>
+    <!-- ── Chapter guide ────────────────────────────────────── -->
+    <section id="chapters">
+      <div class="wrap">
+        <span class="kicker">Volume structure &amp; chapter guide</span>
+        <h2>Six chapters, one rigorous pipeline</h2>
+        <div class="chapter">
+          <div class="num">1</div>
+          <div>
+            <h3>Introduction: Statistical Inference in the Age of Machine Learning 🔍</h3>
+            <p class="meta"><b>Purpose:</b> the conceptual foundation and the reproducibility crisis in ML · <b>Delivers:</b> the 8-part pedagogical structure and the quick-reference decision tree for inferential method selection.</p>
+            <p>Statistical validity is a foundational requirement, not an optional refinement.</p>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="num">2</div>
+          <div>
+            <h3>Descriptive Statistics: Summarizing Trial Results with Clarity 📊</h3>
+            <p class="meta"><b>Purpose:</b> central tendency, dispersion, shape, and robust alternatives · <b>Key implementation:</b> <code>DescriptiveStatisticsHelper</code> for multi-dimensional, axis-specific computation.</p>
+            <p>Arithmetic, geometric, and harmonic means; median, mode (with KDE); variance, IQR, CoV, skewness, kurtosis, and trimmed/Winsorized means.</p>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="num">3</div>
+          <div>
+            <h3>Understanding Distributions: From Histograms to Formal Tests 📈</h3>
+            <p class="meta"><b>Purpose:</b> the critical gatekeeper for test selection · <b>Delivers:</b> manual ECDF, Q-Q and P-P plot construction plus seven formal normality tests and homoscedasticity checks.</p>
+            <p>Balancing visual diagnostics with formal hypothesis testing to avoid over-rejection in large samples.</p>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="num">4</div>
+          <div>
+            <h3>Data Characterization and Preprocessing 🛠️</h3>
+            <p class="meta"><b>Purpose:</b> systematic remediation of anomalous data · <b>Key implementation:</b> <code>OutlierDetectionHelper</code> with framework integration patterns (scikit-learn pipelines, PyTorch callbacks).</p>
+            <p>Six outlier methods, missing-data strategies (MCAR, MAR, MNAR), and sequential metric smoothing.</p>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="num">5</div>
+          <div>
+            <h3>Transformations to Meet Statistical Assumptions ⚙️</h3>
+            <p class="meta"><b>Purpose:</b> non-linear variance-stabilizing techniques for parametric validity · <b>Key implementation:</b> <code>TransformationHelper</code> with maximum-likelihood λ estimation and Delta-Method uncertainty propagation.</p>
+            <p>Log, Square-Root, Box–Cox, Yeo–Johnson, Arcsine Square-Root, Fisher's z, Anscombe, Freeman–Tukey, and Rank-Based INT — plus when <em>not</em> to transform.</p>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="num">6</div>
+          <div>
+            <h3>Capstone Case Studies: From Raw Logs to Analysis-Ready Data 🏆</h3>
+            <p class="meta"><b>Purpose:</b> synthesize everything into unified, end-to-end analytical pipelines · <b>Covers:</b> bounded Macro-F1 with catastrophic failures, mixed-sign RL rewards with heteroscedasticity, and strictly positive LLM perplexity with degenerate loops.</p>
+            <p>The 5-Phase Statistical Validation Pipeline: Characterize → Diagnose → Clean → Transform → Re-verify.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Learning path ───────────────────────────────────── -->
+    <section id="path">
+      <div class="wrap">
+        <span class="kicker">Recommended learning path</span>
+        <h2>Three phases, six to eight weeks</h2>
+        <p class="section-lead">
+          Each phase pairs chapters with hands-on runs of the companion scripts on your
+          own benchmark data.
+        </p>
+        <div class="path-grid">
+          <div class="phase">
+            <span class="weeks">Phase 1 · Weeks 1–2</span>
+            <h3>Foundations</h3>
+            <ul>
+              <li>Chapter 1 — conceptual overview &amp; decision trees</li>
+              <li>Chapter 2 — descriptive statistics &amp; the helper class</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <span class="weeks">Phase 2 · Weeks 3–4</span>
+            <h3>Diagnostics &amp; Preprocessing</h3>
+            <ul>
+              <li>Chapter 3 — visual diagnostics &amp; formal normality tests</li>
+              <li>Chapter 4 — outlier detection &amp; missing-data strategies</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <span class="weeks">Phase 3 · Weeks 5–6</span>
+            <h3>Remediation &amp; Application</h3>
+            <ul>
+              <li>Chapter 5 — transformations &amp; back-transform uncertainty</li>
+              <li>Chapter 6 — capstones &amp; the 5-Phase Pipeline</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Series roadmap ──────────────────────────────────── -->
+    <section id="series">
+      <div class="wrap">
+        <span class="kicker">The three-volume series</span>
+        <h2>One complete statistical pipeline, across three volumes</h2>
+        <p class="section-lead">
+          Each volume builds on the last — from characterizing data, through core
+          hypothesis testing, to advanced designs and FAIR documentation.
+        </p>
+        <div class="series">
+          <article class="vol-card current">
+            <span class="vol-badge available">✅ Available Now</span>
+            <span class="vol-num">Volume 1 · First Edition, 2026</span>
+            <h3>Foundations of Data and Assumption Checking</h3>
+            <p class="tagline">"Start strong: master descriptive stats, diagnostics, and preprocessing."</p>
+            <p>Descriptive statistics, distributional diagnostics, outlier handling, and variance-stabilizing transformations.</p>
+            <p class="vol-link"><a href="https://www.amazon.com/dp/B0HV22VYJ1" target="_blank" rel="noopener" style="color:var(--amber);">Get it on Amazon →</a></p>
+          </article>
+          <article class="vol-card">
+            <span class="vol-badge progress">🚧 In Progress</span>
+            <span class="vol-num">Volume 2 · Coming Soon</span>
+            <h3>Core Inference and Hypothesis Testing</h3>
+            <p class="tagline">"Go deeper: parametric, non-parametric, and resampling methods."</p>
+            <p>Building on Volume 1's validated, analysis-ready data: the core inferential machinery for ML experiments.</p>
+            <p class="vol-link"><a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1" target="_blank" rel="noopener">Watch this repo for announcements →</a></p>
+          </article>
+          <article class="vol-card">
+            <span class="vol-badge planned">🧭 Planned</span>
+            <span class="vol-num">Volume 3 · In Preparation</span>
+            <h3>Advanced Experimental Designs &amp; Reproducibility</h3>
+            <p class="tagline">"Innovate: multi-configuration, time-series, and FAIR documentation."</p>
+            <p>The capstone volume: advanced designs and end-to-end reproducible reporting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Author ──────────────────────────────────────────── -->
+    <section id="author">
+      <div class="wrap author-grid">
+        <div>
+          <span class="kicker">About the author</span>
+          <h2>Hossam Magdy Balaha</h2>
+          <p>
+            <strong>Hossam Magdy Balaha</strong> is a Ph.D. candidate in the Bioengineering
+            Department at the J.B. Speed School of Engineering, University of Louisville,
+            USA, where he serves as a Graduate Teaching Assistant in AI, Machine Learning,
+            and Medical Image Analysis. He concurrently serves as an Assistant Lecturer at
+            Mansoura University, Egypt.
+          </p>
+          <p>
+            Recognized among the <strong>Top 2% of Scientists Globally</strong> by Stanford
+            University and Elsevier (2025 &amp; 2026) and a <strong>Top-1000 Scholar (2026
+            Edition)</strong>, his research focuses on applying sound statistical methods
+            and deep learning to medical AI, with a strong emphasis on reproducible
+            evaluation and uncertainty quantification. Beyond academia, he is a Senior
+            Full Stack Developer and AI Engineer, and a named inventor on a granted US patent
+            for AI-based cervical vertebral maturation assessment.
+          </p>
+          <p>
+            <a href="https://hossambalaha.github.io/" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600; text-decoration: none;">View his full CV &amp; publication list →</a>
+          </p>
+        </div>
+        <div class="metrics" role="list" aria-label="Author metrics">
+          <div class="metric"><b>Top 2%</b><span>Scientists globally — Stanford &amp; Elsevier (2025, 2026)</span></div>
+          <div class="metric"><b>H-30</b><span>Hirsch index</span></div>
+          <div class="metric"><b>~3,000</b><span>Citations</span></div>
+          <div class="metric"><b>~90</b><span>Scholarly publications</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Featured projects ───────────────────────────────── -->
+    <section id="projects">
+      <div class="wrap">
+        <span class="kicker">Explore more from the author</span>
+        <h2>Featured projects &amp; repositories</h2>
+        <p class="section-lead">
+          A curated selection of the author's other work — research toolkits, teaching
+          materials, and engineering projects, all open on GitHub or published.
+        </p>
+        <div class="projects">
+          <article class="project">
+            <span class="tag book">Book</span>
+            <h3>The AI Starter Kit, Vol. 1</h3>
+            <p>From data to models with Python — a hands-on ML/DL foundations guide for the same no-shortcuts teaching style, also published via Amazon KDP.</p>
+            <div class="links"><a href="https://www.amazon.com/dp/B0GBCFR74T" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0G6YQGL1F" target="_blank" rel="noopener">Kindle</a></div>
+          </article>
+          <article class="project">
+            <span class="tag library">Library</span>
+            <h3>HMB Helpers Package</h3>
+            <p>Well-tested Python utility modules accelerating research in computer vision, deep learning, and text analytics — on PyPI with full docs.</p>
+            <div class="links"><a href="https://pypi.org/project/hmb-helpers/" target="_blank" rel="noopener">PyPI</a><a href="https://hmb-helpers-package.readthedocs.io/en/latest/" target="_blank" rel="noopener">Docs</a><a href="https://doi.org/10.5281/zenodo.19860289" target="_blank" rel="noopener">Zenodo DOI</a></div>
+          </article>
+          <article class="project">
+            <span class="tag research">Research</span>
+            <h3>PyTorch ViT XAI Pipeline</h3>
+            <p>A production-grade Vision Transformer classification pipeline with optimizers, histopathology augmentations, and explainable-AI (XAI) hooks.</p>
+            <div class="links"><a href="https://github.com/HossamBalaha/pytorch-vit-xai-pipeline" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+          <article class="project">
+            <span class="tag research">Paper Code</span>
+            <h3>HViT-Medical</h3>
+            <p>Official code for the paper on metadata-driven attention for medical Vision Transformers — deep learning meets clinical context.</p>
+            <div class="links"><a href="https://github.com/HossamBalaha/HViT-Medical" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+          <article class="project">
+            <span class="tag teaching">Course</span>
+            <h3>BE 645: AI &amp; Radiomics</h3>
+            <p>Complete open courseware (Spring 2026) on artificial intelligence and radiomics — lectures, assignments, and full code.</p>
+            <div class="links"><a href="https://github.com/HossamBalaha/BE-645-Artificial-Intelligence-and-Radiomics" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+          <article class="project">
+            <span class="tag teaching">Course</span>
+            <h3>BE 544: AI in Histopathology</h3>
+            <p>Artificial intelligence techniques in digital histopathology — the companion repository for the Spring 2026 course.</p>
+            <div class="links"><a href="https://github.com/HossamBalaha/BE-544-Artificial-Intelligence-Techniques-in-Digital-Histopathology" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+          <article class="project">
+            <span class="tag tool">Open Source</span>
+            <h3>Pixel-Arcade</h3>
+            <p>300 browser games — Wordle, 2048, Sudoku and more — in pure HTML/CSS/JS with no backend. Playable directly on GitHub Pages.</p>
+            <div class="links"><a href="https://hossambalaha.github.io/Pixel-Arcade/" target="_blank" rel="noopener">Play</a><a href="https://github.com/HossamBalaha/Pixel-Arcade" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+          <article class="project">
+            <span class="tag tool">Suite</span>
+            <h3>Audio-Captioned Video Suite</h3>
+            <p>A comprehensive, modular system that automates professional-quality captioned video creation from text or audio input.</p>
+            <div class="links"><a href="https://github.com/HossamBalaha/Audio-Captioned-Automated-Transcription-Video-Generation-Suite" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ── Citation ────────────────────────────────────────── -->
+    <section id="cite">
+      <div class="wrap">
+        <span class="kicker">Cite this work</span>
+        <h2>Citation</h2>
+        <p class="section-lead">
+          If this book or its companion code helped your research or teaching, cite it.
+          GitHub's "Cite this repository" dialog renders the machine-readable
+          <code style="font-family:inherit;">CITATION.cff</code> entry — or copy the BibTeX below.
+        </p>
+        <div class="cite-box">
+          <div class="cite-head">
+            <span>BibTeX — companion repository</span>
+            <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
+          </div>
+          <pre id="bibtex-block">@software{Balaha_StatInference_AI_Experiments_Vol1,
+  author  = {Balaha, Hossam Magdy},
+  title   = {Statistical Inference for Artificial Intelligence Experiments:
+             Volume 1 -- Foundations of Data and Assumption Checking
+             (Companion Code)},
+  year    = {2026},
+  version = {1.1.0},
+  url     = {https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1}
+}</pre>
+        </div>
+        <p class="cite-alt">
+          Prefer citing the printed book? Use the <em>preferred-citation</em> entry in the
+          repository's
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>
+          (First Edition, 2026 · ISBNs 979-8-16431-036-3 / 979-8-14463-360-4).
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Support ─────────────────────────────────────────── -->
+    <section id="support">
+      <div class="wrap support-grid">
+        <div>
+          <span class="kicker">Support this work</span>
+          <h2>Buy the author a coffee ☕</h2>
+          <p style="color: var(--muted); font-size: 0.95rem;">
+            Writing rigorous, reproducible statistical methodology — and maintaining its
+            companion code, errata, and helper classes — takes hundreds of hours.
+            Sponsoring is <strong style="color: var(--text);">entirely optional</strong>:
+            the companion code stays open-source (MIT) and every erratum stays public,
+            whether you sponsor or not.
+          </p>
+          <div class="buy-row" style="margin-top: 1.2rem;">
+            <a class="btn btn-coffee" href="https://www.buymeacoffee.com/hossammbalaha" target="_blank" rel="noopener">☕ Buy Me A Coffee</a>
+            <a class="btn btn-ghost" href="https://github.com/sponsors/HossamBalaha" target="_blank" rel="noopener">💜 Sponsor on GitHub</a>
+          </div>
+          <p class="support-note">
+            Other ways to support: star the repository, report errata through the issue
+            tracker (see <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/UPDATES.md" target="_blank" rel="noopener" style="color: var(--accent);">UPDATES.md</a>),
+            or leave an honest review on Amazon.
+          </p>
+        </div>
+        <aside class="support-card" aria-label="Support QR code">
+          <img src="qr-code.png" alt="QR code linking to the author's Buy Me A Coffee page" width="152" height="152">
+          <p class="qr-caption">Scan to support<br>(buymeacoffee.com/hossammbalaha)</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>The Book</h4>
+          <a href="https://www.amazon.com/dp/B0HV22VYJ1" target="_blank" rel="noopener">Paperback — Amazon</a>
+          <a href="https://www.amazon.com/dp/B0HV21BQGX" target="_blank" rel="noopener">Hardcover — Amazon</a>
+          <a href="#chapters">Chapter guide</a>
+          <a href="#series">Series roadmap</a>
+        </div>
+        <div>
+          <h4>The Repository</h4>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1" target="_blank" rel="noopener">Companion code</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/UPDATES.md" target="_blank" rel="noopener">Errata &amp; updates</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/releases" target="_blank" rel="noopener">Releases</a>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/SECURITY.md" target="_blank" rel="noopener">Security policy</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/issues" target="_blank" rel="noopener">Report an issue</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/LICENSE" target="_blank" rel="noopener">License (MIT code layer)</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/IP_NOTICE.md" target="_blank" rel="noopener">IP notice</a>
+          <a href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/DISCLAIMER.md" target="_blank" rel="noopener">Disclaimer</a>
+          <a href="#cite">Citation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Hossam Magdy Balaha · Code layer MIT · Book text, figures &amp; pedagogy all rights reserved.</span>
+        <span>Companion site for Volume 1 · <a href="https://hossambalaha.github.io/" target="_blank" rel="noopener" style="color: var(--muted);">hossambalaha.github.io</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Copy-to-clipboard for the BibTeX block, with inline feedback.
+    (function () {
+      var btn = document.getElementById("copy-bibtex");
+      var pre = document.getElementById("bibtex-block");
+      if (!btn || !pre) { return; }
+      btn.addEventListener("click", function () {
+        var text = pre.textContent;
+        var done = function () {
+          btn.textContent = "Copied ✓";
+          setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { /* no-op */ }
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

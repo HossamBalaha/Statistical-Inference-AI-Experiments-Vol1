@@ -2,8 +2,6 @@
 
 ## Volume 1: Foundations of Data and Assumption Checking
 
----
-
 ## 📖 Get Your Copy
 
 [![Amazon Paperback](https://img.shields.io/badge/Amazon-Paperback-blue?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/EHZ9ZVV48SD)

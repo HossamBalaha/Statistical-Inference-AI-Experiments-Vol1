@@ -7,6 +7,12 @@
 [![Amazon Paperback](https://img.shields.io/badge/Amazon-Paperback-blue?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/B0HV22VYJ1)
 [![Amazon Hardcover](https://img.shields.io/badge/Amazon-Hardcover-green?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/B0HV21BQGX)
 
+[![Companion Website](https://img.shields.io/badge/Companion_Website-GitHub_Pages-2dd4bf?style=flat-square&logo=github)](https://hossambalaha.github.io/Statistical-Inference-AI-Experiments-Vol1/)
+[![License: MIT (code layer)](https://img.shields.io/badge/License-MIT_(code_layer)-blue?style=flat-square)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![CI](https://img.shields.io/github/actions/workflow/status/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/ci.yml?style=flat-square&label=CI)](https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/actions/workflows/ci.yml)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-say_thanks-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/hossammbalaha)
+
 **Volume 1: Foundations of Data and Assumption Checking**  
 📚 50+ Production-Ready Code Examples | 🎯 6 Comprehensive Chapters | 🏆 3 Real-World Capstone Case Studies
 
@@ -73,6 +79,9 @@ solutions. CV: [https://hossambalaha.github.io/](https://hossambalaha.github.io/
 - [Updates, Errata & Known Issues](#-updates-errata--known-issues)
 - [Additional Resources](#-additional-resources)
 - [Capstone Portfolio Building](#-capstone-portfolio-building)
+- [Featured Projects & Repositories](#-featured-projects--repositories)
+- [Support This Work](#-support-this-work)
+- [Repository Maintenance](#-repository-maintenance)
 - [Stay Connected](#-stay-connected)
 - [Legal & Licensing](#-legal--licensing)
 
@@ -80,11 +89,11 @@ solutions. CV: [https://hossambalaha.github.io/](https://hossambalaha.github.io/
 
 ## 🏆 Volumes
 
-| Volume | Title                                           | Status           | Tagline                                                                  |
-|--------|-------------------------------------------------|------------------|--------------------------------------------------------------------------|
-| **1**  | Foundations of Data and Assumption Checking     | ✅ **Available** | "Start strong: master descriptive stats, diagnostics, and preprocessing" |
-| **2**  | Core Inference and Hypothesis Testing           | 🚧 Coming Soon   | "Go deeper: parametric, non-parametric, and resampling methods"          |
-| **3**  | Advanced Experimental Designs & Reproducibility | 🚧 Coming Soon   | "Innovate: multi-configuration, time-series, and FAIR documentation"     |
+| Volume | Title                                           | Status             | Tagline                                                                  |
+|--------|-------------------------------------------------|--------------------|--------------------------------------------------------------------------|
+| **1**  | Foundations of Data and Assumption Checking     | ✅ **Available**   | "Start strong: master descriptive stats, diagnostics, and preprocessing" |
+| **2**  | Core Inference and Hypothesis Testing           | 🚧 **In Progress** | "Go deeper: parametric, non-parametric, and resampling methods"          |
+| **3**  | Advanced Experimental Designs & Reproducibility | 🧭 **Planned**     | "Innovate: multi-configuration, time-series, and FAIR documentation"     |
 
 ---
 
@@ -223,7 +232,9 @@ By the end of this volume, you will:
 python -m venv stat_ml_env
 source stat_ml_env/bin/activate  # On Windows: stat_ml_env\Scripts\activate
 
-# Install core dependencies
+# Install core dependencies (the same version floors CI verifies against)
+pip install -r requirements.txt
+# …or the direct equivalent:
 pip install numpy scipy pandas statsmodels scikit-learn matplotlib seaborn
 ```
 
@@ -258,7 +269,7 @@ pip install numpy scipy pandas statsmodels scikit-learn matplotlib seaborn
 
 ```bash
 # Navigate to a helper class or case study folder
-cd "Chapter 6 Capstone Case Studies"
+cd "Capstone Case Studies"
 
 # Run a capstone pipeline script
 python "Cap 1 Phase 1 Descriptive Statistics for Classification Models.py"
@@ -303,7 +314,8 @@ python "Cap 1 Phase 1 Descriptive Statistics for Classification Models.py"
 
 We maintain a strict, transparent errata process. If you find a typo, a broken script, or a mathematical discrepancy:
 
-1. **Open a GitHub Issue:** Include the chapter, page number, script name, and a brief description.
+1. **Open a GitHub Issue:** Use the *Book errata report* or *Companion code issue* form (include the chapter, page
+   number, script name, and a brief description).
 2. **Do not edit `UPDATES.md` directly:** This file is maintained by the primary author to ensure canonical accuracy.
 3. **Submit a PR for Code Fixes:** If you improve a helper class, reference the issue in your PR.
 
@@ -341,11 +353,66 @@ templates provided in Chapter 2.7.
 
 ---
 
+## 🌟 Featured Projects & Repositories
+
+Beyond this series, the author maintains a set of research, teaching, and engineering projects you may find useful
+alongside this book:
+
+| Project                            | What it is                                                                                                                                                                                             | Link                                                                                                          |
+|------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| **📘 The AI Starter Kit, Vol. 1**  | The author's previous book — *From Data to Models with Python*: hands-on ML/DL foundations in the same no-shortcuts style                                                                              | [Paperback](https://www.amazon.com/dp/B0GBCFR74T) · [Kindle](https://www.amazon.com/dp/B0G6YQGL1F)            |
+| **🧰 HMB Helpers Package**         | Well-tested Python utility modules for computer vision, deep learning, and text analytics (PyPI + Zenodo DOI + full docs)                                                                              | [PyPI](https://pypi.org/project/hmb-helpers/) · [Docs](https://hmb-helpers-package.readthedocs.io/en/latest/) |
+| **🧠 Praxam**                      | The browser and desktop polyglot IDE. Python-first with support for 30+ languages, featuring local-first execution, live variable inspection, time-travel debugging, and an offline-capable workspace. | [GitHub](https://github.com/HossamBalaha/Praxam)                                                              |
+| **🔬 AnatoLab**                    | A browser and desktop 3D anatomy and physiology study environment. Features a real-body 3D atlas, 81 interactive physiology labs, five quiz modes, and a zero-config classroom live mode.              | [GitHub](https://github.com/HossamBalaha/AnatoLab)                                                            |
+| **🔬 PyTorch ViT XAI Pipeline**    | Production-grade Vision Transformer classification pipeline with optimizers, histopathology augmentations, and XAI hooks                                                                               | [GitHub](https://github.com/HossamBalaha/pytorch-vit-xai-pipeline)                                            |
+| **🎬 Audio-Captioned Video Suite** | A modular system automating professional-quality captioned video creation from text or audio input                                                                                                     | [GitHub](https://github.com/HossamBalaha/Audio-Captioned-Automated-Transcription-Video-Generation-Suite)      |
+| **🎮 Pixel-Arcade**                | 300 browser games (Wordle, 2048, Sudoku, and more) in pure HTML/CSS/JS — no backend                                                                                                                    | [Play](https://hossambalaha.github.io/Pixel-Arcade/)                                                          |
+
+---
+
+## ☕ Support This Work
+
+Writing rigorous, reproducible statistical methodology — and maintaining its companion code, errata, and helper
+classes — takes hundreds of hours. Sponsoring is **entirely optional**: the companion code stays open-source (MIT) and
+every erratum stays public, whether you sponsor or not.
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-say_thanks-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/hossammbalaha)
+
+Other ways to support: ⭐ star this repository, report errata through the issue tracker, or leave an honest review on
+Amazon. Thank you!
+
+---
+
+## 🛠️ Repository Maintenance
+
+This repository is maintained with the same rigor the book teaches:
+
+- **Continuous Integration** ([`ci.yml`](.github/workflows/ci.yml)): every push byte-compiles all 80+ chapter scripts
+  across a Python 3.10/3.12/3.14 matrix, exercises the three helper classes with smoke checks against the exact
+  scientific stack in [`requirements.txt`](requirements.txt), and validates the repository's governance files.
+- **Companion Website** ([`gh-pages.yml`](.github/workflows/gh-pages.yml)): the book's landing page under
+  [`docs/`](docs/index.html) is published to
+  [GitHub Pages](https://hossambalaha.github.io/Statistical-Inference-AI-Experiments-Vol1/) on every push that touches
+  it — no build step, no gh-pages branch.
+- **Releases** ([`release.yml`](.github/workflows/release.yml)): pushing a `v*` tag publishes a versioned archive of
+  the companion code with SHA-256 checksums; the workflow refuses a tag that disagrees with the `CITATION.cff` version.
+- **Dependency Bot** ([`dependabot.yml`](.github/dependabot.yml)): weekly checks keep the `requirements.txt` floors and
+  the workflow action pins current. Bots never touch statistical logic — that path stays in the human errata process.
+- **Errata Intake** ([`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/)): structured forms route book errata and
+  companion-code issues into the `UPDATES.md` workflow described above.
+
+---
+
 ## 🌐 Stay Connected
 
 Your learning journey doesn't end here!
 
-- **📬 Follow Updates:** Watch this repository for new helper class features and Volume 2 announcements.
+- **🌐 Companion Website:** Bookmark the book's landing page on
+  [GitHub Pages](https://hossambalaha.github.io/Statistical-Inference-AI-Experiments-Vol1/) — chapter guide, series
+  roadmap, citation block, and featured projects, all in one place.
+- **📬 Follow Updates:** Watch this repository and follow
+  its [Releases](https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/releases) for new helper
+  class features and Volume 2 announcements.
 - **📧 Get Help:** Reach out via email for academic inquiries, permissions, or feedback.
 
 ---
@@ -354,21 +421,38 @@ Your learning journey doesn't end here!
 
 ### Copyright & Publication Information
 
-* **Copyright © 2026 Hossam Magdy Balaha** All rights reserved.  
-* **Paperback ISBN (Volume 1):** 979-8-16431-036-3 
-* **Hardcover ISBN (Volume 1):** 979-8-14463-360-4 
-* **Publisher:** Independently published via Amazon KDP.  
+* **Copyright © 2026 Hossam Magdy Balaha** All rights reserved.
+* **Paperback ISBN (Volume 1):** 979-8-16431-036-3
+* **Hardcover ISBN (Volume 1):** 979-8-14463-360-4
+* **Publisher:** Independently published via Amazon KDP.
 * **Edition:** First Edition, Volume 1, 2026
 
 > **Licensing:** The Python code and helper classes in this repository are open-source and licensed under the **MIT
 > License**. However, the book's text, figures, and pedagogical content are **Copyright © 2026 Hossam Magdy Balaha, All
-> Rights Reserved**, and may not be reproduced without permission. See the [`LICENSE`](LICENSE) file for full details.
+> Rights Reserved**, and may not be reproduced without permission. See the [`LICENSE`](LICENSE) file for full details,
+> and [`IP_NOTICE.md`](IP_NOTICE.md) for the plain-language boundary between the open code layer and the reserved
+> content layer.
+
+### Repository Legal Files
+
+| File                                       | Purpose                                                                                              |
+|--------------------------------------------|------------------------------------------------------------------------------------------------------|
+| [`LICENSE`](LICENSE)                       | The dual license: MIT for the code layer, all-rights-reserved for the book content                   |
+| [`IP_NOTICE.md`](IP_NOTICE.md)             | Plain-language intellectual-property boundary: what is open, what is reserved, what needs permission |
+| [`DISCLAIMER.md`](DISCLAIMER.md)           | Educational-purpose, no-warranty, and synthetic-data disclaimers                                     |
+| [`SECURITY.md`](SECURITY.md)               | How to report security vulnerabilities responsibly                                                   |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Community standards for issues, PRs, and discussions                                                 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | How to report errata and propose code improvements                                                   |
+| [`CHANGELOG.md`](CHANGELOG.md)             | This repository's own change history (tooling and structure)                                         |
+| [`UPDATES.md`](UPDATES.md)                 | The book and statistical code's canonical errata tracker                                             |
+| [`CITATION.cff`](CITATION.cff)             | Machine-readable citation entry (GitHub's "Cite this repository" dialog renders it)                  |
 
 ### Terms of Use
 
 **Disclaimer:** The information in this book is provided “as is” without any warranties, express or implied. The author
 and publisher assume no responsibility for errors or omissions, or for damages resulting from the use of the information
-contained herein. This book is intended for educational and informational purposes only.
+contained herein. This book is intended for educational and informational purposes only. The full disclaimer lives in
+[`DISCLAIMER.md`](DISCLAIMER.md).
 
 **Permissions:** No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by
 any means without prior written permission from the author or publisher.

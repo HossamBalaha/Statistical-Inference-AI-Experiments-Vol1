@@ -1,0 +1,56 @@
+name: "🐍 Companion code issue"
+description: >-
+  Report a bug, crash, or unexpected statistical output in this
+  repository's Python scripts or helper classes.
+labels: ["bug", "companion-code"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template is for the **companion code** (the Python scripts
+        and helper classes in this repository). For typos or
+        discrepancies in the printed book text, please use the
+        *Book errata report* template instead.
+
+  - type: input
+    id: script
+    attributes:
+      label: "Affected script(s) or helper class"
+      placeholder: "Transformations to Meet Statistical Assumptions/TransformationHelper.py"
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "Observed vs. expected behavior"
+      description: "What happened, and what the chapter's derivation says should happen."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Steps to reproduce"
+      description: "The exact command line and any input data or parameters."
+      placeholder: |
+        python "Cap 1 Phase 1 Descriptive Statistics for Classification Models.py"
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment"
+      description: "Output of `python --version` and `pip freeze | grep -Ei 'numpy|scipy|pandas|statsmodels|scikit-learn|matplotlib|seaborn'`."
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: "Preflight"
+      options:
+        - label: "I checked the *Known Issues / Workarounds* table in [UPDATES.md](https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/UPDATES.md) and this is not listed there."
+          required: true

@@ -1,28 +1,36 @@
+# CITATION.cff — Statistical Inference for AI Experiments, Vol. 1
+# https://citation-file-format.github.io/
+#
+# GitHub renders this file in the repository's "Cite this repository"
+# dialog. The `version` and `date-released` fields follow the
+# repository's CHANGELOG.md; the release workflow
+# (.github/workflows/release.yml) refuses a tag whose version does not
+# match the one below, so citation and release can never drift apart.
 cff-version: 1.2.0
-message: "If you use this software or the accompanying book in your research, please cite it as follows."
-title: "Statistical Inference for Artificial Intelligence Experiments: Volume 1: Foundations of Data and Assumption Checking"
-version: 1.0.0
-date-released: 2026-01-01
+message: "If you use this companion code or the accompanying book in your research, please cite it as follows."
+title: "Statistical Inference for Artificial Intelligence Experiments: Volume 1 — Foundations of Data and Assumption Checking (Companion Code)"
+type: software
+version: 1.1.0
+date-released: "2026-12-06"
 authors:
   - family-names: Balaha
     given-names: Hossam Magdy
     orcid: "https://orcid.org/0000-0002-0686-4411"
     email: h3ossam@gmail.com
     website: https://hossambalaha.github.io/
-identifiers:
-  - type: isbn
-    value: 979-8-16431-036-3
-    description: "Paperback ISBN"
-  - type: isbn
-    value: 979-8-14463-360-4
-    description: "Hardcover ISBN"
-  - type: url
-    value: https://www.amazon.com/dp/EHZ9ZVV48SD
-    description: "Amazon Paperback Edition"
-  - type: url
-    value: https://www.amazon.com/dp/EHZ9ZVV48SD
-    description: "Amazon Hardcover Edition"
-abstract: "A comprehensive, exacting guide to parametric and non-parametric methods with Python, bridging the critical gap between model development and sound scientific validation in Machine Learning research."
+    affiliation: "University of Louisville, Bioengineering Department"
+repository-code: "https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1"
+url: "https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1"
+abstract: >-
+  The official companion repository for the book "Statistical Inference
+  for Artificial Intelligence Experiments, Volume 1: Foundations of Data
+  and Assumption Checking" (First Edition, 2026). It ships the complete,
+  production-ready Python code: the DescriptiveStatisticsHelper,
+  OutlierDetectionHelper and TransformationHelper classes, every chapter
+  listing from descriptive statistics and distributional diagnostics to
+  preprocessing and variance-stabilizing transformations, and three
+  end-to-end capstone case studies on bounded classification metrics,
+  mixed-sign RL rewards and LLM perplexity.
 keywords:
   - "machine learning"
   - "statistical inference"
@@ -30,5 +38,38 @@ keywords:
   - "reproducible research"
   - "hypothesis testing"
   - "data science"
+  - "descriptive statistics"
+  - "normality tests"
+  - "outlier detection"
+  - "data transformations"
 license: MIT
-repository-code: "https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1"
+identifiers:
+  - type: isbn
+    value: 979-8-16431-036-3
+    description: "Paperback ISBN (the book, First Edition)"
+  - type: isbn
+    value: 979-8-14463-360-4
+    description: "Hardcover ISBN (the book, First Edition)"
+  - type: url
+    value: https://www.amazon.com/dp/B0HV22VYJ1
+    description: "Amazon Paperback Edition"
+  - type: url
+    value: https://www.amazon.com/dp/B0HV21BQGX
+    description: "Amazon Hardcover Edition"
+preferred-citation:
+  type: book
+  title: "Statistical Inference for Artificial Intelligence Experiments: Volume 1: Foundations of Data and Assumption Checking"
+  authors:
+    - family-names: Balaha
+      given-names: Hossam Magdy
+  edition: "First Edition"
+  year: 2026
+  publisher:
+    name: "Independently published via Amazon KDP"
+  identifiers:
+    - type: isbn
+      value: 979-8-16431-036-3
+      description: "Paperback ISBN"
+    - type: isbn
+      value: 979-8-14463-360-4
+      description: "Hardcover ISBN"

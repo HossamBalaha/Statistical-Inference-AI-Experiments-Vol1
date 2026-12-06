@@ -1,0 +1,7 @@
+# GitHub's native sponsorship surface — the "Sponsor this project"
+# button on this repository (Settings → Sponsorships reads this file).
+# Sponsoring is entirely optional: the companion code stays open-source
+# (MIT) and the errata tracker stays public. The same link also lives in
+# the README badge, the "Support This Work" section of the book site
+# (docs/ → GitHub Pages), and the printed book's front matter.
+custom: ["https://www.buymeacoffee.com/hossammbalaha"]

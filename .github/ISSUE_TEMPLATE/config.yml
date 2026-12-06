@@ -1,0 +1,18 @@
+# GitHub issue templates for the companion repository.
+#
+# Two intake paths, matching the errata policy described in UPDATES.md:
+#   - "Book errata" — typos, figure, or formula discrepancies in the
+#     printed book text.
+#   - "Companion code issue" — anything reproducible against this
+#     repository's Python scripts or helper classes.
+#
+# Security reports deliberately have NO issue template: SECURITY.md
+# directs them to the maintainer's email instead of public issues.
+blank_issues_enabled: false
+contact_links:
+  - name: "🔒 Security vulnerability (do NOT open an issue)"
+    url: "https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/SECURITY.md"
+    about: "Please follow SECURITY.md and email the maintainer instead of opening a public issue."
+  - name: "💬 Questions about the book's methods"
+    url: "mailto:h3ossam@gmail.com"
+    about: "Academic inquiries, permissions, and feedback go directly to the author by email."

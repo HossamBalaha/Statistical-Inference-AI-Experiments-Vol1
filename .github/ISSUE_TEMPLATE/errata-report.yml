@@ -1,0 +1,53 @@
+name: "📚 Book errata report"
+description: >-
+  Report a typo, figure, formula, or page-number discrepancy in the
+  printed book text (not the repository code).
+labels: ["errata", "book-content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report an erratum. Every verified
+        fix is recorded in [`UPDATES.md`](https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1/blob/master/UPDATES.md)
+        so reprints and future editions stay accurate. Please check the
+        **Open / Upcoming** table there first — your finding may already
+        be tracked.
+
+  - type: input
+    id: location
+    attributes:
+      label: "Location (chapter, section, or page)"
+      description: "Where in the book the issue appears."
+      placeholder: "Chapter 5, §5.2.4, page 142 (First Edition, 2026)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "What is incorrect?"
+      description: "Quote the sentence, formula, or figure caption as printed, then state what it should say."
+      placeholder: |
+        Printed: "…"
+        Should be: "…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: "Why is it wrong? (optional)"
+      description: "The derivation, reference, or cross-chapter check that supports the correction."
+
+  - type: input
+    id: edition
+    attributes:
+      label: "Edition / printing"
+      placeholder: "First Edition, 2026 (Paperback)"
+
+  - type: markdown
+    attributes:
+      value: |
+        **Note:** errata entries are added to `UPDATES.md` by the
+        maintainer only (single-writer policy). Your report here is the
+        input; the canonical log update follows in the linked fix.

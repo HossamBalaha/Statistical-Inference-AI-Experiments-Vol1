@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,11 +11,72 @@
   <meta property="og:description" content="Foundations of Data and Assumption Checking — the definitive methodological roadmap from raw trial results to robust experimental validation.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+  <script>
+    // Apply the color theme BEFORE first paint (no flash of wrong theme).
+    // The LIGHT theme is the default; a visitor's saved choice always wins.
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("siae-theme");
+        if (saved === "dark" || saved === "light") { theme = saved; }
+      } catch (e) { /* storage unavailable — stay on the default */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <style>
-    /* ── Design tokens ─────────────────────────────────────────── */
+    /* ════════════════════════════════════════════════════════════════
+       THEME TOKENS — the light theme is the default (:root); the dark
+       theme overrides every token via [data-theme="dark"]. Every color
+       below is a token: no component hardcodes a color, so switching
+       the attribute re-themes the whole page at once.
+       ════════════════════════════════════════════════════════════════ */
     :root {
+      --maxw: 68rem;
+      --radius: 14px;
+      --bg: #f6f8fb;
+      --bg-soft: #edf2f8;
+      --bg-header: rgba(246, 248, 251, 0.94);
+      --bg-footer: #e9eef5;
+      --bg-code: #f2f6fb;
+      --code-text: #33465f;
+      --card: #ffffff;
+      --card-hover: #f7fafd;
+      --line: #d8e2ee;
+      --text: #1b2534;
+      --muted: #5b6b83;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.10);
+      --accent-line: rgba(13, 148, 136, 0.38);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.09);
+      --amber-line: rgba(180, 83, 9, 0.34);
+      --green: #047857;
+      --green-soft: rgba(4, 120, 87, 0.09);
+      --green-line: rgba(4, 120, 87, 0.34);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.09);
+      --pink: #be185d;
+      --pink-soft: rgba(190, 24, 93, 0.09);
+      --muted-tag: #55657d;
+      --shadow: 0 20px 45px rgba(23, 42, 74, 0.14);
+      --hero-tint-1: radial-gradient(1100px 480px at 80% -10%, rgba(13, 148, 136, 0.10), transparent 60%);
+      --hero-tint-2: radial-gradient(900px 420px at 12% 8%, rgba(109, 40, 217, 0.07), transparent 55%);
+      --cover-grad: linear-gradient(160deg, #ffffff 0%, #f0f5fb 55%, #e7eef8 100%);
+      --stat-bg: rgba(23, 42, 74, 0.045);
+      --spine-grad: linear-gradient(180deg, #14b8a6, #0f766e 55%, #115e59);
+      --phase-bar: linear-gradient(90deg, var(--accent), transparent 70%);
+      --support-grad: linear-gradient(165deg, rgba(255, 221, 0, 0.10), var(--card) 60%);
+      --support-line: rgba(180, 140, 0, 0.35);
+      --qr-line: rgba(180, 140, 0, 0.45);
+    }
+
+    html[data-theme="dark"] {
       --bg: #0b1220;
       --bg-soft: #0f1828;
+      --bg-header: rgba(11, 18, 32, 0.92);
+      --bg-footer: #0a101c;
+      --bg-code: #0a1424;
+      --code-text: #c4d4ec;
       --card: #131d31;
       --card-hover: #17223a;
       --line: #22304d;
@@ -23,12 +84,28 @@
       --muted: #93a4c0;
       --accent: #2dd4bf;
       --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-line: rgba(45, 212, 191, 0.42);
       --amber: #f5b544;
+      --amber-soft: rgba(245, 181, 68, 0.12);
+      --amber-line: rgba(245, 181, 68, 0.40);
       --green: #3ecf8e;
+      --green-soft: rgba(62, 207, 142, 0.12);
+      --green-line: rgba(62, 207, 142, 0.40);
       --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.13);
       --pink: #f472b6;
-      --maxw: 68rem;
-      --radius: 14px;
+      --pink-soft: rgba(244, 114, 182, 0.12);
+      --muted-tag: #93a4c0;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --hero-tint-1: radial-gradient(1100px 480px at 80% -10%, rgba(45, 212, 191, 0.13), transparent 60%);
+      --hero-tint-2: radial-gradient(900px 420px at 12% 8%, rgba(167, 139, 250, 0.10), transparent 55%);
+      --cover-grad: linear-gradient(160deg, #16223a 0%, #0f1a2f 55%, #0c1526 100%);
+      --stat-bg: rgba(255, 255, 255, 0.03);
+      --spine-grad: linear-gradient(180deg, #2dd4bf, #137a6d 55%, #0b3a34);
+      --phase-bar: linear-gradient(90deg, var(--accent), transparent 70%);
+      --support-grad: linear-gradient(165deg, rgba(255, 221, 0, 0.05), var(--card) 60%);
+      --support-line: rgba(255, 221, 0, 0.22);
+      --qr-line: rgba(255, 221, 0, 0.3);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -42,6 +119,7 @@
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     /* ── Header ────────────────────────────────────────────────── */
@@ -49,7 +127,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 18, 32, 0.92);
+      background: var(--bg-header);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -103,6 +181,32 @@
     }
 
     .nav a:hover { color: var(--text); background: var(--card); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.3rem;
+      height: 2.3rem;
+      font-size: 1.05rem;
+      line-height: 1;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .theme-toggle:hover { background: var(--card-hover); transform: translateY(-1px); }
+
+    /* The icons swap with the theme: show 🌙 while light (click → dark),
+       ☀️ while dark (click → light). */
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
     .header-cta {
       display: inline-flex;
@@ -161,10 +265,7 @@
     /* ── Hero ──────────────────────────────────────────────────── */
     .hero {
       padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.6rem, 6vw, 4rem);
-      background:
-        radial-gradient(1100px 480px at 80% -10%, rgba(45, 212, 191, 0.13), transparent 60%),
-        radial-gradient(900px 420px at 12% 8%, rgba(167, 139, 250, 0.10), transparent 55%),
-        var(--bg);
+      background: var(--hero-tint-1), var(--hero-tint-2), var(--bg);
       border-bottom: 1px solid var(--line);
     }
 
@@ -180,8 +281,8 @@
       align-items: center;
       gap: 0.5rem;
       color: var(--amber);
-      background: rgba(245, 181, 68, 0.1);
-      border: 1px solid rgba(245, 181, 68, 0.28);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -239,9 +340,9 @@
 
     .btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
 
-    .btn-paperback { background: var(--amber); color: #1a1305; }
+    .btn-paperback { background: #f5b544; color: #1a1305; }
 
-    .btn-hardcover { background: var(--green); color: #062014; }
+    .btn-hardcover { background: #3ecf8e; color: #062014; }
 
     .btn-ghost {
       background: transparent;
@@ -269,10 +370,10 @@
     .cover-card {
       position: relative;
       border-radius: 18px;
-      background: linear-gradient(160deg, #16223a 0%, #0f1a2f 55%, #0c1526 100%);
+      background: var(--cover-grad);
       border: 1px solid var(--line);
       padding: clamp(1.3rem, 3vw, 2.1rem);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow);
     }
 
     .cover-card::before {
@@ -281,7 +382,7 @@
       inset: 0 auto 0 0;
       width: 9px;
       border-radius: 18px 0 0 18px;
-      background: linear-gradient(180deg, var(--accent), #137a6d 55%, #0b3a34);
+      background: var(--spine-grad);
     }
 
     .cover-tag {
@@ -308,7 +409,7 @@
     }
 
     .cover-stat {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--stat-bg);
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 0.6rem 0.75rem;
@@ -356,7 +457,7 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .card:hover { border-color: #33507e; background: var(--card-hover); }
+    .card:hover { border-color: var(--accent-line); background: var(--card-hover); }
 
     .card .icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
 
@@ -396,7 +497,7 @@
       border-radius: 50%;
     }
 
-    .check-list code {
+    .check-list code, .chapter .meta code, .phase code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.84em;
       color: var(--accent);
@@ -427,7 +528,7 @@
       font-size: 1.05rem;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(45, 212, 191, 0.35);
+      border: 1px solid var(--accent-line);
     }
 
     .chapter .meta { color: var(--muted); font-size: 0.86rem; margin: 0.3rem 0 0; }
@@ -441,7 +542,6 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
       gap: 0.9rem;
-      counter-reset: phase;
     }
 
     .phase {
@@ -460,7 +560,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent), transparent 70%);
+      background: var(--phase-bar);
     }
 
     .phase .weeks {
@@ -493,7 +593,7 @@
       gap: 0.45rem;
     }
 
-    .vol-card.current { border-color: rgba(245, 181, 68, 0.55); background: linear-gradient(170deg, rgba(245, 181, 68, 0.07), var(--card) 55%); }
+    .vol-card.current { border-color: var(--amber-line); background: var(--amber-soft); }
 
     .vol-badge {
       align-self: flex-start;
@@ -505,11 +605,11 @@
       padding: 0.25rem 0.75rem;
     }
 
-    .vol-badge.available { background: rgba(62, 207, 142, 0.15); color: var(--green); border: 1px solid rgba(62, 207, 142, 0.4); }
+    .vol-badge.available { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); }
 
-    .vol-badge.progress { background: rgba(245, 181, 68, 0.13); color: var(--amber); border: 1px solid rgba(245, 181, 68, 0.4); }
+    .vol-badge.progress { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-line); }
 
-    .vol-badge.planned { background: rgba(148, 163, 184, 0.13); color: var(--muted); border: 1px solid var(--line); }
+    .vol-badge.planned { background: var(--card); color: var(--muted); border: 1px solid var(--line); }
 
     .vol-card h3 { font-size: 1.02rem; margin: 0.2rem 0 0; }
 
@@ -564,7 +664,7 @@
       transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
     }
 
-    .project:hover { border-color: #33507e; background: var(--card-hover); transform: translateY(-2px); }
+    .project:hover { border-color: var(--accent-line); background: var(--card-hover); transform: translateY(-2px); }
 
     .project .tag {
       align-self: flex-start;
@@ -576,15 +676,19 @@
       padding: 0.2rem 0.55rem;
     }
 
-    .tag.book { background: rgba(245, 181, 68, 0.14); color: var(--amber); }
+    .tag.book { background: var(--amber-soft); color: var(--amber); }
 
-    .tag.library { background: rgba(45, 212, 191, 0.13); color: var(--accent); }
+    .tag.library { background: var(--accent-soft); color: var(--accent); }
 
-    .tag.research { background: rgba(167, 139, 250, 0.14); color: var(--violet); }
+    .tag.ide { background: var(--violet-soft); color: var(--violet); }
 
-    .tag.teaching { background: rgba(244, 114, 182, 0.13); color: var(--pink); }
+    .tag.education { background: var(--pink-soft); color: var(--pink); }
 
-    .tag.tool { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .tag.research { background: var(--violet-soft); color: var(--violet); }
+
+    .tag.suite { background: var(--green-soft); color: var(--green); }
+
+    .tag.games { background: var(--card); color: var(--muted-tag); border: 1px solid var(--line); }
 
     .project h3 { margin: 0.1rem 0 0; font-size: 0.99rem; }
 
@@ -592,13 +696,13 @@
 
     .project .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.3rem; }
 
-    .project .links a { color: var(--accent); font-size: 0.83rem; font-weight: 600; text-decoration: none; border-bottom: 1px dotted rgba(45, 212, 191, 0.45); }
+    .project .links a { color: var(--accent); font-size: 0.83rem; font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--accent-line); }
 
     .project .links a:hover { border-bottom-style: solid; }
 
     /* ── Citation ──────────────────────────────────────────────── */
     .cite-box {
-      background: #0a1424;
+      background: var(--bg-code);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
@@ -622,14 +726,14 @@
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(45, 212, 191, 0.4);
+      border: 1px solid var(--accent-line);
       border-radius: 8px;
       padding: 0.4rem 0.95rem;
       cursor: pointer;
       transition: filter 0.15s ease;
     }
 
-    .copy-btn:hover { filter: brightness(1.15); }
+    .copy-btn:hover { filter: brightness(1.1); }
 
     .cite-box pre {
       margin: 0;
@@ -638,7 +742,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.83rem;
       line-height: 1.6;
-      color: #c4d4ec;
+      color: var(--code-text);
     }
 
     .cite-alt { color: var(--muted); font-size: 0.88rem; margin-top: 0.9rem; }
@@ -656,8 +760,8 @@
     }
 
     .support-card {
-      background: linear-gradient(165deg, rgba(255, 221, 0, 0.05), var(--card) 60%);
-      border: 1px solid rgba(255, 221, 0, 0.22);
+      background: var(--support-grad);
+      border: 1px solid var(--support-line);
       border-radius: var(--radius);
       padding: 1.4rem 1.5rem;
       display: flex;
@@ -671,7 +775,7 @@
       width: min(100%, 9.5rem);
       height: auto;
       border-radius: 10px;
-      border: 1px solid rgba(255, 221, 0, 0.3);
+      border: 1px solid var(--qr-line);
       background: #fff;
       padding: 0.35rem;
     }
@@ -683,7 +787,7 @@
     /* ── Footer ────────────────────────────────────────────────── */
     .site-footer {
       border-top: 1px solid var(--line);
-      background: #0a101c;
+      background: var(--bg-footer);
       padding: 2.2rem 0 2.6rem;
       font-size: 0.86rem;
     }
@@ -747,10 +851,16 @@
         <a href="#cite">Cite</a>
         <a href="#support">Support</a>
       </nav>
-      <a class="header-cta" href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1" target="_blank" rel="noopener">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
-      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light / dark theme" title="Toggle light / dark theme">
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+        </button>
+        <a class="header-cta" href="https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+      </div>
     </div>
   </header>
 
@@ -902,7 +1012,7 @@
           <div class="num">3</div>
           <div>
             <h3>Understanding Distributions: From Histograms to Formal Tests 📈</h3>
-            <p class="meta"><b>Purpose:</b> the critical gatekeeper for test selection · <b>Delivers:</b> manual ECDF, Q-Q and P-P plot construction plus seven formal normality tests and homoscedasticity checks.</p>
+            <p class="meta"><b>Purpose:</b> the critical gatekeeper for test selection · <b>Delivers:</b> manual ECDF, Q-Q and P-P plot construction plus seven formal normality tests and homoscedasticity checks (Bartlett, Levene).</p>
             <p>Balancing visual diagnostics with formal hypothesis testing to avoid over-rejection in large samples.</p>
           </div>
         </div>
@@ -1056,50 +1166,44 @@
           <article class="project">
             <span class="tag book">Book</span>
             <h3>The AI Starter Kit, Vol. 1</h3>
-            <p>From data to models with Python — a hands-on ML/DL foundations guide for the same no-shortcuts teaching style, also published via Amazon KDP.</p>
+            <p>The author's previous book — <em>From Data to Models with Python</em>: hands-on ML/DL foundations in the same no-shortcuts style.</p>
             <div class="links"><a href="https://www.amazon.com/dp/B0GBCFR74T" target="_blank" rel="noopener">Paperback</a><a href="https://www.amazon.com/dp/B0G6YQGL1F" target="_blank" rel="noopener">Kindle</a></div>
           </article>
           <article class="project">
             <span class="tag library">Library</span>
             <h3>HMB Helpers Package</h3>
-            <p>Well-tested Python utility modules accelerating research in computer vision, deep learning, and text analytics — on PyPI with full docs.</p>
+            <p>Well-tested Python utility modules for computer vision, deep learning, and text analytics — on PyPI with full docs.</p>
             <div class="links"><a href="https://pypi.org/project/hmb-helpers/" target="_blank" rel="noopener">PyPI</a><a href="https://hmb-helpers-package.readthedocs.io/en/latest/" target="_blank" rel="noopener">Docs</a><a href="https://doi.org/10.5281/zenodo.19860289" target="_blank" rel="noopener">Zenodo DOI</a></div>
+          </article>
+          <article class="project">
+            <span class="tag ide">IDE</span>
+            <h3>Praxam</h3>
+            <p>The browser and desktop polyglot IDE. Python-first with support for 30+ languages, featuring local-first execution, live variable inspection, time-travel debugging, and an offline-capable workspace.</p>
+            <div class="links"><a href="https://github.com/HossamBalaha/Praxam" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+          <article class="project">
+            <span class="tag education">Education</span>
+            <h3>AnatoLab</h3>
+            <p>A browser and desktop 3D anatomy and physiology study environment. Features a real-body 3D atlas, 81 interactive physiology labs, five quiz modes, and a zero-config classroom live mode.</p>
+            <div class="links"><a href="https://github.com/HossamBalaha/AnatoLab" target="_blank" rel="noopener">GitHub</a></div>
           </article>
           <article class="project">
             <span class="tag research">Research</span>
             <h3>PyTorch ViT XAI Pipeline</h3>
-            <p>A production-grade Vision Transformer classification pipeline with optimizers, histopathology augmentations, and explainable-AI (XAI) hooks.</p>
+            <p>Production-grade Vision Transformer classification pipeline with optimizers, histopathology augmentations, and explainable-AI (XAI) hooks.</p>
             <div class="links"><a href="https://github.com/HossamBalaha/pytorch-vit-xai-pipeline" target="_blank" rel="noopener">GitHub</a></div>
           </article>
           <article class="project">
-            <span class="tag research">Paper Code</span>
-            <h3>HViT-Medical</h3>
-            <p>Official code for the paper on metadata-driven attention for medical Vision Transformers — deep learning meets clinical context.</p>
-            <div class="links"><a href="https://github.com/HossamBalaha/HViT-Medical" target="_blank" rel="noopener">GitHub</a></div>
-          </article>
-          <article class="project">
-            <span class="tag teaching">Course</span>
-            <h3>BE 645: AI &amp; Radiomics</h3>
-            <p>Complete open courseware (Spring 2026) on artificial intelligence and radiomics — lectures, assignments, and full code.</p>
-            <div class="links"><a href="https://github.com/HossamBalaha/BE-645-Artificial-Intelligence-and-Radiomics" target="_blank" rel="noopener">GitHub</a></div>
-          </article>
-          <article class="project">
-            <span class="tag teaching">Course</span>
-            <h3>BE 544: AI in Histopathology</h3>
-            <p>Artificial intelligence techniques in digital histopathology — the companion repository for the Spring 2026 course.</p>
-            <div class="links"><a href="https://github.com/HossamBalaha/BE-544-Artificial-Intelligence-Techniques-in-Digital-Histopathology" target="_blank" rel="noopener">GitHub</a></div>
-          </article>
-          <article class="project">
-            <span class="tag tool">Open Source</span>
-            <h3>Pixel-Arcade</h3>
-            <p>300 browser games — Wordle, 2048, Sudoku and more — in pure HTML/CSS/JS with no backend. Playable directly on GitHub Pages.</p>
-            <div class="links"><a href="https://hossambalaha.github.io/Pixel-Arcade/" target="_blank" rel="noopener">Play</a><a href="https://github.com/HossamBalaha/Pixel-Arcade" target="_blank" rel="noopener">GitHub</a></div>
-          </article>
-          <article class="project">
-            <span class="tag tool">Suite</span>
+            <span class="tag suite">Suite</span>
             <h3>Audio-Captioned Video Suite</h3>
-            <p>A comprehensive, modular system that automates professional-quality captioned video creation from text or audio input.</p>
+            <p>A modular system automating professional-quality captioned video creation from text or audio input.</p>
             <div class="links"><a href="https://github.com/HossamBalaha/Audio-Captioned-Automated-Transcription-Video-Generation-Suite" target="_blank" rel="noopener">GitHub</a></div>
+          </article>
+          <article class="project">
+            <span class="tag games">Open Source</span>
+            <h3>Pixel-Arcade</h3>
+            <p>300 browser games — Wordle, 2048, Sudoku, and more — in pure HTML/CSS/JS with no backend. Playable directly on GitHub Pages.</p>
+            <div class="links"><a href="https://hossambalaha.github.io/Pixel-Arcade/" target="_blank" rel="noopener">Play</a></div>
           </article>
         </div>
       </div>
@@ -1125,7 +1229,7 @@
              Volume 1 -- Foundations of Data and Assumption Checking
              (Companion Code)},
   year    = {2026},
-  version = {1.1.0},
+  version = {1.0.0},
   url     = {https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1}
 }</pre>
         </div>
@@ -1210,7 +1314,21 @@
   </footer>
 
   <script>
-    // Copy-to-clipboard for the BibTeX block, with inline feedback.
+    // ── Theme toggle ──────────────────────────────────────────
+    // The default is the light theme (set before first paint in
+    // <head>); this handler flips the attribute and remembers the
+    // visitor's choice across visits.
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) { return; }
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem("siae-theme", next); } catch (e) { /* ignore */ }
+      });
+    })();
+
+    // ── Copy-to-clipboard for the BibTeX block ───────────────
     (function () {
       var btn = document.getElementById("copy-bibtex");
       var pre = document.getElementById("bibtex-block");
@@ -1239,5 +1357,4 @@
       });
     })();
   </script>
-</body>
 </html>

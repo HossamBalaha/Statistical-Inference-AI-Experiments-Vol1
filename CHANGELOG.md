@@ -33,17 +33,19 @@ adheres to [Semantic Versioning](https://semver.org).
 - **Release Pipeline (`.github/workflows/release.yml`)**: Tag-triggered (`v*`) GitHub releases that generate a versioned
   ZIP of the companion code with SHA-256 checksums, including a gate that refuses a tag if its version disagrees with
   `CITATION.cff`.
-- **Dependency Management (`.github/dependabot.yml`)**: Weekly updates for the `pip` ecosystem (via `requirements.txt`
-  version floors) and the `github-actions` ecosystem (workflow pins), with PRs routed to the maintainer. Bots are
-  restricted from touching statistical logic, preserving the human errata process.
+- **Dependency Management (`.github/dependabot.yml`)**: Weekly updates for the `github-actions` ecosystem (workflow
+  pins), with PRs routed to the maintainer. The `pip` ecosystem is deliberately not watched — `requirements.txt` is an
+  unversioned package list, so there are no version constraints to bump. Bots are restricted from touching statistical
+  logic, preserving the human errata process.
 - **Sponsorship Surface (`.github/FUNDING.yml`)**: A "Sponsor this project" button linking to the
   author's [Buy Me A Coffee](https://www.buymeacoffee.com/hossammbalaha) page. Sponsoring is entirely optional and never
   gates any content.
 - **Issue Templates (`.github/ISSUE_TEMPLATE/`)**: A *Book errata report* form and a *Companion code issue* form,
   matching the intake paths described in `UPDATES.md`. Blank issues are disabled, and security reports are automatically
   redirected to `SECURITY.md`.
-- **Dependencies (`requirements.txt`)**: A single manifest establishing version floors for the book's Quick Start
-  dependencies, serving readers, CI, and Dependabot.
+- **Dependencies (`requirements.txt`)**: A single unversioned manifest listing the book's Quick Start dependencies,
+  serving readers and CI alike. Readers install the current scientific stack; projects needing exact pins can pin in
+  their own environments.
 - **Governance & Legal Surface**:
     - `README.md`: Comprehensive repository orientation and guide.
     - `LICENSE`: Dual licensing (MIT for code + all-rights-reserved for book content).

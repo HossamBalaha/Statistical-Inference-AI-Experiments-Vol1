@@ -1,24 +1,23 @@
 # The scientific stack the book's listings run against.
 #
-# This single manifest serves three places at once:
+# This manifest is deliberately UNVERSIONED — a plain package list:
 #   1. The reader's Quick Start Guide (README → Recommended Setup):
 #      `pip install -r requirements.txt` mirrors the book's
 #      "pip install numpy scipy pandas statsmodels scikit-learn
-#      matplotlib seaborn" line exactly, as version floors.
+#      matplotlib seaborn" line exactly.
 #   2. CI (.github/workflows/ci.yml) — the helper-class smoke test
 #      installs from this file, so the stack the book describes is
 #      also the stack the repository verifies.
-#   3. Dependabot (.github/dependabot.yml) — bumps the floors when new
-#      majors release, so the companion code never rots behind the
-#      ecosystem.
 #
-# Floors match what the First Edition was verified against (SciPy 1.11+
-# — see UPDATES.md); newer versions within each major line are expected
-# to work unchanged, which is why these are ranges, not pins.
-numpy>=1.24
-scipy>=1.11
-pandas>=2.0
-statsmodels>=0.14
-scikit-learn>=1.3
-matplotlib>=3.7
-seaborn>=0.13
+# The book's listings were verified against the SciPy 1.11+ era stack
+# (see UPDATES.md — Known Issues / Workarounds); the scientific stack
+# is API-stable for the methods this volume teaches, so readers install
+# the current releases and no version pins are enforced here. Pin exact
+# versions in your own projects when reproducibility demands it.
+numpy
+scipy
+pandas
+statsmodels
+scikit-learn
+matplotlib
+seaborn

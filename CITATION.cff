@@ -10,7 +10,7 @@ cff-version: 1.2.0
 message: "If you use this companion code or the accompanying book in your research, please cite it as follows."
 title: "Statistical Inference for Artificial Intelligence Experiments: Volume 1 — Foundations of Data and Assumption Checking (Companion Code)"
 type: software
-version: 1.1.0
+version: 1.0.0
 date-released: "2026-12-06"
 authors:
   - family-names: Balaha

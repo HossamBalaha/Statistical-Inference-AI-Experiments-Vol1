@@ -232,7 +232,7 @@ By the end of this volume, you will:
 python -m venv stat_ml_env
 source stat_ml_env/bin/activate  # On Windows: stat_ml_env\Scripts\activate
 
-# Install core dependencies (the same version floors CI verifies against)
+# Install core dependencies (the same package list CI installs)
 pip install -r requirements.txt
 # …or the direct equivalent:
 pip install numpy scipy pandas statsmodels scikit-learn matplotlib seaborn
@@ -396,8 +396,9 @@ This repository is maintained with the same rigor the book teaches:
   it — no build step, no gh-pages branch.
 - **Releases** ([`release.yml`](.github/workflows/release.yml)): pushing a `v*` tag publishes a versioned archive of
   the companion code with SHA-256 checksums; the workflow refuses a tag that disagrees with the `CITATION.cff` version.
-- **Dependency Bot** ([`dependabot.yml`](.github/dependabot.yml)): weekly checks keep the `requirements.txt` floors and
-  the workflow action pins current. Bots never touch statistical logic — that path stays in the human errata process.
+- **Dependency Bot** ([`dependabot.yml`](.github/dependabot.yml)): weekly checks keep the workflow action pins current
+  (the `requirements.txt` package list is deliberately unversioned, so there are no dependency floors to bump). Bots
+  never touch statistical logic — that path stays in the human errata process.
 - **Errata Intake** ([`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/)): structured forms route book errata and
   companion-code issues into the `UPDATES.md` workflow described above.
 

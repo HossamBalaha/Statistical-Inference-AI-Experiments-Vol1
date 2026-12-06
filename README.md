@@ -41,7 +41,7 @@ University of Louisville, USA, where he serves as a Graduate Teaching Assistant 
 Image Analysis. He concurrently serves as an Assistant Lecturer at Mansoura University, Egypt.
 
 Recognized among the **Top 2% of Scientists Globally** by Stanford University and Elsevier (2025 & 2026) and a
-**Top-1000 Scholar (2026 Edition)**, Hossam has an H-Index of 29, nearly 3,000 citations, and almost 90 scholarly
+**Top-1000 Scholar (2026 Edition)**, Hossam has an H-Index of 30, nearly 3,000 citations, and almost 90 scholarly
 publications. His research focuses on applying sound statistical methods and deep learning to medical AI, with a strong
 emphasis on reproducible evaluation and uncertainty quantification.
 

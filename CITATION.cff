@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software or the accompanying book in your research, please cite it as follows."
+title: "Statistical Inference for Artificial Intelligence Experiments: Volume 1: Foundations of Data and Assumption Checking"
+version: 1.0.0
+date-released: 2026-01-01
+authors:
+  - family-names: Balaha
+    given-names: Hossam Magdy
+    orcid: "https://orcid.org/0000-0002-0686-4411"
+    email: h3ossam@gmail.com
+    website: https://hossambalaha.github.io/
+identifiers:
+  - type: isbn
+    value: 979-8-16431-036-3
+    description: "Paperback ISBN"
+  - type: isbn
+    value: 979-8-14463-360-4
+    description: "Hardcover ISBN"
+  - type: url
+    value: https://www.amazon.com/dp/EHZ9ZVV48SD
+    description: "Amazon Paperback Edition"
+  - type: url
+    value: https://www.amazon.com/dp/EHZ9ZVV48SD
+    description: "Amazon Hardcover Edition"
+abstract: "A comprehensive, exacting guide to parametric and non-parametric methods with Python, bridging the critical gap between model development and sound scientific validation in Machine Learning research."
+keywords:
+  - "machine learning"
+  - "statistical inference"
+  - "python"
+  - "reproducible research"
+  - "hypothesis testing"
+  - "data science"
+license: MIT
+repository-code: "https://github.com/HossamBalaha/Statistical-Inference-AI-Experiments-Vol1"
